@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerStore - Les Meilleures Baskets pour Homme</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- Logo -->
+                <div class="logo">
+                    <h1>SneakerStore</h1>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="nav-desktop">
+                    <a href="#home" class="nav-link">Accueil</a>
+                    <a href="#products" class="nav-link">Produits</a>
+                    <a href="#brands" class="nav-link">Marques</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Barre de recherche -->
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Rechercher des baskets..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+
+                <!-- Panier et menu mobile -->
+                <div class="nav-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Mobile -->
+            <div class="nav-mobile" id="mobileNav">
+                <div class="search-bar-mobile">
+                    <input type="text" id="searchInputMobile" placeholder="Rechercher des baskets..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <nav>
+                    <a href="#home" class="nav-link" onclick="toggleMobileMenu()">Accueil</a>
+                    <a href="#products" class="nav-link" onclick="toggleMobileMenu()">Produits</a>
+                    <a href="#brands" class="nav-link" onclick="toggleMobileMenu()">Marques</a>
+                    <a href="#contact" class="nav-link" onclick="toggleMobileMenu()">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Contenu texte -->
+                <div class="hero-text">
+                    <div class="hero-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>+1000 clients satisfaits</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Les Meilleures
+                        <span class="title-gradient">Baskets pour Homme</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Découvrez notre collection exclusive de baskets haut de gamme. 
+                        Style, confort et performance réunis dans chaque paire.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToProducts()">
+                            Voir la Collection
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-outline">
+                            Nos Marques
+                        </button>
+                    </div>
+
+                    <!-- Points forts -->
+                    <div class="hero-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Livraison Rapide</h4>
+                                <p>2-3 jours ouvrés</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Garantie Qualité</h4>
+                                <p>Produits authentiques</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-headphones"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Support 24/7</h4>
+                                <p>Service client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div class="hero-visual">
+                    <div class="hero-images">
+                        <div class="image-column">
+                            <img src="https://images.unsplash.com/photo-1608667508764-33cf0726b13a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxtZW4lMjBzbmVha2Vyc3xlbnwwfHx8fDE3NTQzMjExMjN8MA&ixlib=rb-4.1.0&q=85" alt="Nike Air Max">
+                            <img src="https://images.unsplash.com/photo-1618990724322-cc54cd3358e5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxtZW4lMjBzbmVha2Vyc3xlbnwwfHx8fDE3NTQzMjExMjN8MA&ixlib=rb-4.1.0&q=85" alt="Adidas">
+                        </div>
+                        <div class="image-column image-column-offset">
+                            <img src="https://images.unsplash.com/photo-1608666634759-4376010f863d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxtZW4lMjBzbmVha2Vyc3xlbnwwfHx8fDE3NTQzMjExMjN8MA&ixlib=rb-4.1.0&q=85" alt="Jordan">
+                            <img src="https://images.unsplash.com/photo-1489647767089-3944a3baa54e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxiYXNrZXRiYWxsJTIwc2hvZXN8ZW58MHx8fHwxNzU0MzIxMTI5fDA&ixlib=rb-4.1.0&q=85" alt="Basketball">
+                        </div>
+                    </div>
+                    
+                    <!-- Badge promotionnel -->
+                    <div class="promo-badge">-20%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <!-- En-tête de section -->
+            <div class="section-header">
+                <h2>Notre Collection</h2>
+                <p>Découvrez notre sélection de baskets premium pour homme. Trouvez la paire parfaite qui correspond à votre style.</p>
+            </div>
+
+            <!-- Barre de filtres -->
+            <div class="filters-bar">
+                <div class="filters-left">
+                    <button class="btn btn-outline" onclick="toggleFilters()">
+                        <i class="fas fa-filter"></i>
+                        Filtres
+                        <span class="filter-count" id="filterCount"></span>
+                    </button>
+                    
+                    <button class="btn btn-ghost" onclick="resetFilters()" id="resetBtn" style="display: none;">
+                        Réinitialiser
+                    </button>
+                    
+                    <span class="results-count" id="resultsCount">10 produits</span>
+                </div>
+
+                <div class="filters-right">
+                    <!-- Mode d'affichage -->
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="setViewMode('grid')" id="gridViewBtn">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" onclick="setViewMode('list')" id="listViewBtn">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+
+                    <!-- Tri -->
+                    <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+                        <option value="name">Nom A-Z</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="brand">Marque</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filtres détaillés -->
+            <div class="detailed-filters" id="detailedFilters">
+                <div class="filter-group">
+                    <label>Marque</label>
+                    <select id="brandFilter" onchange="applyFilters()">
+                        <option value="all">Toutes les marques</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Catégorie</label>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="all">Toutes les catégories</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grille de produits -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront générés par JavaScript -->
+            </div>
+
+            <!-- Message aucun résultat -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>Aucun produit trouvé</p>
+                <button class="btn btn-outline" onclick="resetFilters()">
+                    Voir tous les produits
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- À propos -->
+                <div class="footer-section">
+                    <h3>SneakerStore</h3>
+                    <p>Votre destination premium pour les meilleures baskets pour homme. Nous offrons une sélection exclusive des marques les plus prestigieuses.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#products">Produits</a></li>
+                        <li><a href="#brands">Marques</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Marques -->
+                <div class="footer-section">
+                    <h3>Nos Marques</h3>
+                    <ul>
+                        <li>Nike</li>
+                        <li>Adidas</li>
+                        <li>Puma</li>
+                        <li>New Balance</li>
+                        <li>Converse</li>
+                        <li>Vans</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Rue de la Sneaker<br>75001 Paris, France</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@sneakerstore.fr</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Commandes via WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-info">
+                    <h4>Informations</h4>
+                    <div class="info-grid">
+                        <span>• Livraison 2-3 jours</span>
+                        <span>• Retour gratuit 30 jours</span>
+                        <span>• Produits authentiques</span>
+                        <span>• Support client 24/7</span>
+                        <span>• Paiement sécurisé</span>
+                        <span>• Satisfaction garantie</span>
+                    </div>
+                </div>
+
+                <div class="footer-hours">
+                    <h4>Horaires de Contact</h4>
+                    <p>Lundi - Vendredi: 9h00 - 19h00</p>
+                    <p>Samedi: 9h00 - 18h00</p>
+                    <p>Dimanche: 10h00 - 17h00</p>
+                    <p class="whatsapp-hours">WhatsApp: Disponible 24/7</p>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2025 SneakerStore. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Produit -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenu généré par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Panier Latéral -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>
+                <i class="fas fa-shopping-bag"></i>
+                Mon Panier
+                <span class="cart-count" id="cartCount">0</span>
+            </h2>
+            <button class="cart-close" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-content">
+            <!-- Panier vide -->
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-bag cart-empty-icon"></i>
+                <h3>Votre panier est vide</h3>
+                <p>Ajoutez des articles pour commencer vos achats</p>
+                <button class="btn btn-outline" onclick="toggleCart()">
+                    Continuer les achats
+                </button>
+            </div>
+
+            <!-- Articles du panier -->
+            <div class="cart-items" id="cartItems">
+                <div class="cart-items-header">
+                    <span id="itemsCount">0 articles</span>
+                    <button class="btn btn-ghost cart-clear" onclick="clearCart()">
+                        Vider le panier
+                    </button>
+                </div>
+                
+                <div class="cart-list" id="cartList">
+                    <!-- Articles générés par JavaScript -->
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Sous-total</span>
+                        <span id="subtotal">0.00€</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Livraison</span>
+                        <span id="shipping" class="shipping-cost">9.90€</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="total">0.00€</span>
+                    </div>
+
+                    <div class="free-shipping-notice" id="freeShippingNotice">
+                        Ajoutez <span id="freeShippingAmount">100.00€</span> pour la livraison gratuite
+                    </div>
+
+                    <button class="btn btn-whatsapp" onclick="orderViaWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Commander via WhatsApp
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <p class="whatsapp-notice">
+                        Vous serez redirigé vers WhatsApp pour finaliser votre commande
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
